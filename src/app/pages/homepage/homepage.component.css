@@ -5,19 +5,24 @@
     --c-accent: #a4cee6;
     --radius: 20px;
     --shadow: 0 10px 30px rgba(41, 80, 102, 0.18);
+
     display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+    box-sizing: border-box;
 }
 
 /* ---------- UTILITY ---------- */
 
-/* FIX onda: se il genitore è un flex con align-items:center il wrapper si
-   restringeva e l'onda veniva disegnata piccola. Ora occupa sempre tutta la larghezza. */
 .wave {
     display: block;
     width: 100%;
+    max-width: 100%;
     align-self: stretch;
     flex: none;
     line-height: 0;
+    overflow: hidden;
 }
 
 .wave svg {
@@ -29,13 +34,13 @@
 
 .reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
+    transform: translateY(20px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 .reveal.show {
     opacity: 1;
-    transform: none;
+    transform: translateY(0);
 }
 
 .text-underline {
@@ -58,14 +63,28 @@ h2.section-title-light {
 }
 
 /* ---------- ABOUT ---------- */
+
 #about {
     color: var(--c-dark);
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+}
+
+#about .container,
+#about .row,
+#about [class*="col-"] {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
 }
 
 #about h1 {
     color: var(--c-dark);
     margin: 20px 0 28px;
     font-size: clamp(2rem, 4vw, 2.75rem);
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 #about p,
@@ -73,30 +92,68 @@ h2.section-title-light {
     color: var(--c-dark);
     font-size: 20px;
     line-height: 1.7;
+    margin-left: 0;
+    margin-right: 0;
+    transform: none;
+    overflow-wrap: break-word;
+    word-break: normal;
 }
 
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-areas:
         "intro photo"
         "formazione photo"
         "metodo metodo";
     gap: 8px 56px;
     align-items: start;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
 }
 
-.about-intro { grid-area: intro; }
-.about-formazione { grid-area: formazione; }
-.about-photo { grid-area: photo; margin: 0; display: flex; justify-content: center; }
-.about-metodo { grid-area: metodo; margin-top: 16px; }
+.about-intro,
+.about-formazione,
+.about-metodo {
+    min-width: 0;
+    width: 100%;
+    max-width: 100%;
+    margin-left: 0;
+    padding-left: 0;
+    transform: none;
+    box-sizing: border-box;
+}
 
-/* FIX foto sparita: la foto è sempre visibile, indipendentemente
-   da eventuali regole opacity/.show definite in styles.css */
+.about-intro {
+    grid-area: intro;
+}
+
+.about-formazione {
+    grid-area: formazione;
+}
+
+.about-photo {
+    grid-area: photo;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.about-metodo {
+    grid-area: metodo;
+    margin-top: 16px;
+    min-width: 0;
+}
+
+/* Foto sempre visibile */
+
 .about-photo .chiara {
     opacity: 1 !important;
     visibility: visible !important;
-    transform: none;
+    transform: none !important;
     display: block;
     width: 100%;
     max-width: 450px;
@@ -109,12 +166,14 @@ h2.section-title-light {
     list-style: none;
     margin: 0;
     padding: 0;
+    min-width: 0;
 }
 
 .formazione-list li {
     position: relative;
     padding-left: 28px;
     margin-bottom: 10px;
+    box-sizing: border-box;
 }
 
 .formazione-list li::before {
@@ -129,14 +188,17 @@ h2.section-title-light {
 }
 
 /* ---------- BANNER ---------- */
+
 .bg-image {
     position: relative;
     width: 100%;
+    max-width: 100%;
     height: 300px;
     background-image: url(../../../assets/images/new/mattiamapelli_fotografie-13.jpg);
     background-size: cover;
     background-position: center;
     overflow: hidden;
+    box-sizing: border-box;
 }
 
 .bg-image::before {
@@ -153,9 +215,11 @@ h2.section-title-light {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 100%;
     max-width: 1000px;
     margin: 0 auto;
     padding: 0 20px;
+    box-sizing: border-box;
     color: #fff;
     font-size: clamp(18px, 3vw, 36px);
     font-weight: bold;
@@ -163,13 +227,18 @@ h2.section-title-light {
     text-align: center;
     text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
     z-index: 2;
+    overflow-wrap: break-word;
 }
 
 /* ---------- CTA ---------- */
+
 .cta-wrap {
     display: flex;
     justify-content: center;
+    width: 100%;
+    max-width: 100%;
     padding: 56px 20px 8px;
+    box-sizing: border-box;
 }
 
 .write-me-btn {
@@ -177,6 +246,7 @@ h2.section-title-light {
     width: 100%;
     max-width: 800px;
     padding: 22px 32px;
+    box-sizing: border-box;
     border-radius: var(--radius);
     background-color: var(--c-accent);
     color: var(--c-dark);
@@ -187,6 +257,7 @@ h2.section-title-light {
     text-decoration: none;
     box-shadow: 0 6px 18px rgba(41, 80, 102, 0.2);
     transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    overflow-wrap: break-word;
 }
 
 .write-me-btn:hover {
@@ -197,13 +268,15 @@ h2.section-title-light {
 }
 
 /* ---------- SPECIALIZZAZIONI ---------- */
+
 .spec-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 32px;
     max-width: 1100px;
     margin: 0 auto;
-    padding-bottom: 56px;
+    padding: 0 16px 56px;
+    box-sizing: border-box;
 }
 
 .spec-card {
@@ -211,11 +284,13 @@ h2.section-title-light {
     flex-direction: column;
     align-items: center;
     gap: 18px;
+    min-width: 0;
     padding: 16px 16px 24px;
     background: #fff;
     border-radius: var(--radius);
     box-shadow: var(--shadow);
     transition: transform 0.3s ease, box-shadow 0.3s ease;
+    box-sizing: border-box;
 }
 
 .spec-card:hover {
@@ -225,6 +300,7 @@ h2.section-title-light {
 
 .spec-img {
     width: 100%;
+    max-width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 14px;
@@ -232,23 +308,32 @@ h2.section-title-light {
 
 .spec-btn {
     display: inline-block;
+    max-width: 100%;
     padding: 10px 24px;
+    box-sizing: border-box;
     border-radius: 999px;
     background-color: var(--c-accent);
     color: var(--c-dark);
     font-size: 24px;
     font-weight: bold;
     text-align: center;
+    overflow-wrap: break-word;
 }
 
 /* ---------- STUDIO ---------- */
+
 .studio-text-1 {
     color: #fff;
     font-size: clamp(20px, 2.4vw, 28px);
-    margin: 32px 0 24px;
+    margin: 32px auto 24px;
+    padding: 0 16px;
+    max-width: 900px;
+    box-sizing: border-box;
+    overflow-wrap: break-word;
 }
 
 .carousel {
+    width: 100%;
     max-width: 900px;
     margin: 0 auto;
     border-radius: var(--radius);
@@ -257,7 +342,9 @@ h2.section-title-light {
 }
 
 .img-carousel {
+    display: block;
     width: 100%;
+    max-width: 100%;
     height: 440px;
     object-fit: cover;
 }
@@ -272,10 +359,13 @@ h2.section-title-light {
 }
 
 /* ---------- RECENSIONI ---------- */
+
 .reviews {
+    width: 100%;
     max-width: 1200px;
     margin: 0 auto;
     padding: 40px 15px 70px;
+    box-sizing: border-box;
 }
 
 .review-list {
@@ -283,11 +373,13 @@ h2.section-title-light {
     flex-wrap: wrap;
     justify-content: center;
     gap: 24px;
+    min-width: 0;
 }
 
 .review {
     flex: 1 1 320px;
     max-width: 380px;
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -296,12 +388,14 @@ h2.section-title-light {
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.25);
     border-radius: var(--radius);
+    box-sizing: border-box;
 }
 
 .review p {
     color: #fff;
     font-size: 17px;
     line-height: 1.6;
+    overflow-wrap: break-word;
 }
 
 .review-author {
@@ -317,9 +411,10 @@ h2.section-title-light {
 }
 
 /* ---------- RESPONSIVE ---------- */
+
 @media only screen and (max-width: 991px) {
     .spec-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -327,16 +422,34 @@ h2.section-title-light {
     #about p,
     #about li {
         font-size: 16px;
+        margin-left: 0;
+        transform: none;
     }
 
     .about-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         grid-template-areas:
             "intro"
             "photo"
             "formazione"
             "metodo";
         gap: 8px;
+        width: 100%;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .about-grid > * {
+        min-width: 0;
+        max-width: 100%;
+        margin-left: 0;
+        transform: none;
+    }
+
+    #about h1,
+    #about p,
+    #about li {
+        max-width: 100%;
     }
 
     .about-photo .chiara {
@@ -356,7 +469,7 @@ h2.section-title-light {
     }
 
     .spec-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
         max-width: 320px;
         gap: 24px;
     }
@@ -373,7 +486,19 @@ h2.section-title-light {
     .review p {
         font-size: 15px;
     }
+
+    .reviews {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .review {
+        flex-basis: 100%;
+        max-width: 100%;
+    }
 }
+
+/* ---------- ACCESSIBILITÀ ---------- */
 
 @media (prefers-reduced-motion: reduce) {
     .reveal {
