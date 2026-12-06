@@ -3,11 +3,10 @@ import { AfterViewInit, Component, ElementRef, OnDestroy, OnInit } from '@angula
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-osteopatia',
-  standalone: true,
-  imports: [FormsModule, CommonModule],
-  templateUrl: './osteopatia.component.html',
-  styleUrls: ['./osteopatia.component.css']
+    selector: 'app-osteopatia',
+    imports: [FormsModule, CommonModule],
+    templateUrl: './osteopatia.component.html',
+    styleUrls: ['./osteopatia.component.css']
 })
 export class OsteopatiaComponent implements OnInit, AfterViewInit, OnDestroy {
   isH1OsteoVisible = false;

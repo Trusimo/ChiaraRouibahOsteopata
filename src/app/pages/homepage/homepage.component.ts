@@ -3,11 +3,10 @@ import { Component, OnInit, OnDestroy, AfterViewInit, ElementRef, HostListener }
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-homepage',
-  standalone: true,
-  imports: [FormsModule, CommonModule],
-  templateUrl: './homepage.component.html',
-  styleUrls: ['./homepage.component.css']
+    selector: 'app-homepage',
+    imports: [FormsModule, CommonModule],
+    templateUrl: './homepage.component.html',
+    styleUrls: ['./homepage.component.css']
 })
 export class HomepageComponent implements OnInit, AfterViewInit, OnDestroy {
   // Animazione hero

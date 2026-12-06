@@ -3,11 +3,10 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
-  selector: 'app-faq',
-  standalone: true,
-  imports: [FormsModule, CommonModule],
-  templateUrl: './faq.component.html',
-  styleUrls: ['./faq.component.css']
+    selector: 'app-faq',
+    imports: [FormsModule, CommonModule],
+    templateUrl: './faq.component.html',
+    styleUrls: ['./faq.component.css']
 })
 export class FaqComponent {
   activeFaq: number | null = null;

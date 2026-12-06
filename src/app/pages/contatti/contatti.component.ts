@@ -6,11 +6,10 @@ import { faPhone, faEnvelope, faCalendar } from '@fortawesome/free-solid-svg-ico
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 
 @Component({
-  selector: 'app-contatti',
-  standalone: true,
-  imports: [CommonModule, FontAwesomeModule, ReactiveFormsModule],
-  templateUrl: './contatti.component.html',
-  styleUrls: ['./contatti.component.css']
+    selector: 'app-contatti',
+    imports: [CommonModule, FontAwesomeModule, ReactiveFormsModule],
+    templateUrl: './contatti.component.html',
+    styleUrls: ['./contatti.component.css']
 })
 export class ContattiComponent implements AfterViewInit {
   isContactsVisible = false;
