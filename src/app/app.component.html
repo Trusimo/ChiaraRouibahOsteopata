@@ -1,36 +1,50 @@
 <!-- Navbar desktop -->
-<nav class="nav-desktop" [ngClass]="{'show': isNavbarVisible, 'with-transition': applyTransition}">
+<nav class="nav-desktop" aria-label="Navigazione principale"
+  [ngClass]="{'show': isNavbarVisible, 'with-transition': applyTransition}">
   <div class="fake"></div>
-  <div>
-    <a href="/homepage">Home</a>
-    <a href="/osteopatia">Osteopatia</a>
-    <a href="/contatti">Prenota una visita</a>
-    <a href="/faq">FAQ</a>
+  <div class="nav-links">
+    <a routerLink="/homepage" routerLinkActive="active">Home</a>
+    <a routerLink="/osteopatia" routerLinkActive="active">Osteopatia</a>
+    <a routerLink="/contatti" routerLinkActive="active">Prenota una visita</a>
+    <a routerLink="/faq" routerLinkActive="active">FAQ</a>
   </div>
-  <div class="d-flex justify-content-center gap-2">
-    <a target="_blank" href="https://wa.me/message/K2P4AACHQEQWM1"><fa-icon [icon]="faWa" size="2x"></fa-icon></a>
-    <a target="_blank" href="https://www.instagram.com/chiara_rouibah_osteopata/"><fa-icon [icon]="faIg"
-        size="2x"></fa-icon></a>
+  <div class="social d-flex justify-content-center gap-2">
+    <a target="_blank" rel="noopener" aria-label="WhatsApp" href="https://wa.me/message/K2P4AACHQEQWM1">
+      <fa-icon [icon]="faWa" size="2x"></fa-icon>
+    </a>
+    <a target="_blank" rel="noopener" aria-label="Instagram" href="https://www.instagram.com/chiara_rouibah_osteopata/">
+      <fa-icon [icon]="faIg" size="2x"></fa-icon>
+    </a>
   </div>
 </nav>
 
 <!-- Navbar mobile -->
-<nav class="nav-mobile" [ngClass]="{'show': isNavbarVisible}">
-  <img alt="Chiara Rouibah Osteopata Rho" class="logo" src="../assets/images/logo2.jpeg" alt="" [ngClass]="{'show': isNavbarVisible && home}" *ngIf="home">
-  <div *ngIf="!home"></div>
+<nav class="nav-mobile" aria-label="Navigazione mobile" [ngClass]="{'show': isNavbarVisible}">
+  <a routerLink="/homepage" *ngIf="showLogo">
+    <img alt="Chiara Rouibah Osteopata Rho" class="logo" src="../assets/images/logo2.jpeg"
+      [ngClass]="{'show': isNavbarVisible}">
+  </a>
+  <div *ngIf="!showLogo"></div>
+
   <ul class="navlist" [ngClass]="{'show-nav': visible, 'hide-nav': !visible}">
-    <li><a href="/homepage">Home</a></li>
-    <li><a href="/osteopatia">L'osteopatia</a></li>
-    <li><a href="/contatti">Prenota una visita</a></li>
-    <li><a href="/faq">FAQ</a></li>
+    <li><a routerLink="/homepage" (click)="closeMenu()">Home</a></li>
+    <li><a routerLink="/osteopatia" (click)="closeMenu()">L'osteopatia</a></li>
+    <li><a routerLink="/contatti" (click)="closeMenu()">Prenota una visita</a></li>
+    <li><a routerLink="/faq" (click)="closeMenu()">FAQ</a></li>
     <li class="pt-2 d-flex justify-content-start gap-0">
-      <a target="_blank" href="https://wa.me/message/K2P4AACHQEQWM1"><fa-icon [icon]="faWa" size="2x"></fa-icon></a>
-      <a target="_blank" href="https://www.instagram.com/chiara_rouibah_osteopata/"><fa-icon [icon]="faIg"
-        size="2x"></fa-icon></a>
+      <a target="_blank" rel="noopener" aria-label="WhatsApp" href="https://wa.me/message/K2P4AACHQEQWM1">
+        <fa-icon [icon]="faWa" size="2x"></fa-icon>
+      </a>
+      <a target="_blank" rel="noopener" aria-label="Instagram" href="https://www.instagram.com/chiara_rouibah_osteopata/">
+        <fa-icon [icon]="faIg" size="2x"></fa-icon>
+      </a>
     </li>
   </ul>
+
   <div class="flex-end">
-    <div id="nav-icon3" (click)="clickEvent()">
+    <div id="nav-icon3" role="button" tabindex="0" aria-label="Apri o chiudi il menu"
+      [attr.aria-expanded]="visible" [class.open]="visible"
+      (click)="toggleMenu()" (keydown.enter)="toggleMenu()">
       <span></span>
       <span></span>
       <span></span>
@@ -39,23 +53,19 @@
   </div>
 </nav>
 
-<body>
-  <!-- Router Outlet per il contenuto dinamico -->
-  <main>
-    <router-outlet></router-outlet>
-  </main>
-</body>
+<!-- Contenuto dinamico -->
+<main>
+  <router-outlet></router-outlet>
+</main>
 
-<div class="modal-overlay" *ngIf="showChiusuraModal">
-  <div class="modal-content">
+<!-- Modal chiusura estiva -->
+<div class="modal-overlay" *ngIf="showChiusuraModal" (click)="chiudiModalChiusura()">
+  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="chiusura-title"
+    (click)="$event.stopPropagation()">
 
-    <button 
-      class="modal-close"
-      (click)="chiudiModalChiusura()">
-      ×
-    </button>
+    <button type="button" class="modal-close" aria-label="Chiudi" (click)="chiudiModalChiusura()">×</button>
 
-    <h2>Chiusura estiva 🏖️</h2>
+    <h2 id="chiusura-title">Chiusura estiva 🏖️</h2>
 
     <p>
       Lo studio resterà chiuso dal <b>10 agosto al 7 settembre 2026</b>.
@@ -66,17 +76,15 @@
       <br>
       Chiara Rouibah 🌿
     </p>
-
   </div>
 </div>
 
-<!-- Altro contenuto della tua pagina -->
-<footer class="d-flex justify-content-between">
-  <h1 class="font-amsterdam-footer">Chiara Rouibah</h1>
-  <a href="/assets/privacy.html" target="_blank">Privacy Policy</a>
-
+<footer>
+  <span class="font-amsterdam-footer">Chiara Rouibah</span>
+  <a href="/assets/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
 </footer>
 
-<button class="back-to-top" [ngClass]="{'show': showBackToTop}" (click)="scrollToTop()">
+<button type="button" class="back-to-top" aria-label="Torna su" [ngClass]="{'show': showBackToTop}"
+  (click)="scrollToTop()">
   ↑
 </button>

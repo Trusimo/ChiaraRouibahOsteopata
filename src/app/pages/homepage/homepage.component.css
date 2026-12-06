@@ -1,27 +1,134 @@
-#about h1, p {
-    color: #295066;
+:host {
+    --c-dark: #295066;
+    --c-mid: #457692;
+    --c-light: #cfdce4;
+    --c-accent: #a4cee6;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(41, 80, 102, 0.18);
+    display: block;
 }
 
-h1 {
-    margin: 20px 0;
-    color: #295066
+/* ---------- UTILITY ---------- */
+
+/* FIX onda: se il genitore è un flex con align-items:center il wrapper si
+   restringeva e l'onda veniva disegnata piccola. Ora occupa sempre tutta la larghezza. */
+.wave {
+    display: block;
+    width: 100%;
+    align-self: stretch;
+    flex: none;
+    line-height: 0;
 }
 
-.h2 {
-    color: #295066;
+.wave svg {
+    display: block;
+    width: 100%;
+    min-width: 100%;
+    height: auto;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
     opacity: 1;
-    margin: 20px 0;
+    transform: none;
 }
 
-span a {
-    color: #295066;
+.text-underline {
+    text-decoration: underline;
+    text-underline-offset: 4px;
 }
 
-#about p {
-    color: #295066;
+h2.section-title {
+    opacity: 1;
+    transform: none;
+    padding-top: 0;
+    margin: 48px 0 32px;
+    text-align: center;
+    color: var(--c-dark);
+    font-size: clamp(28px, 3.4vw, 40px);
+}
+
+h2.section-title-light {
+    color: #fff;
+}
+
+/* ---------- ABOUT ---------- */
+#about {
+    color: var(--c-dark);
+}
+
+#about h1 {
+    color: var(--c-dark);
+    margin: 20px 0 28px;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+#about p,
+#about li {
+    color: var(--c-dark);
     font-size: 20px;
+    line-height: 1.7;
 }
 
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+        "intro photo"
+        "formazione photo"
+        "metodo metodo";
+    gap: 8px 56px;
+    align-items: start;
+}
+
+.about-intro { grid-area: intro; }
+.about-formazione { grid-area: formazione; }
+.about-photo { grid-area: photo; margin: 0; display: flex; justify-content: center; }
+.about-metodo { grid-area: metodo; margin-top: 16px; }
+
+/* FIX foto sparita: la foto è sempre visibile, indipendentemente
+   da eventuali regole opacity/.show definite in styles.css */
+.about-photo .chiara {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none;
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.formazione-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.formazione-list li {
+    position: relative;
+    padding-left: 28px;
+    margin-bottom: 10px;
+}
+
+.formazione-list li::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 0.7em;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--c-mid);
+}
+
+/* ---------- BANNER ---------- */
 .bg-image {
     position: relative;
     width: 100%;
@@ -29,203 +136,249 @@ span a {
     background-image: url(../../../assets/images/new/mattiamapelli_fotografie-13.jpg);
     background-size: cover;
     background-position: center;
-    /* Rimuovi z-index da qui se non necessario */
-    overflow: hidden; 
+    overflow: hidden;
 }
 
 .bg-image::before {
     content: '';
     position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(255, 255, 255, 0.6); 
-    z-index: 1; /* Primo livello sopra l'immagine */
+    inset: 0;
+    background-color: rgba(41, 80, 102, 0.6);
+    z-index: 1;
 }
 
 .text-overlay {
     position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white; /* Cambiato da white a blu per leggibilità su fondo bianco 0.6 */
-    font-size: 36px;
-    font-weight: bold;
-    text-align: center;
-    padding: 0 10px;
-    width: 100%;
-    z-index: 2; /* Livello superiore all'overlay ::before */
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-}
-
-.carousel-control-prev-icon {
-    height: 300px;
-}
-
-.carousel-item .carousel-text {
-    width: 550px;
-    height: 500px;
-}
-
-.review {
+    inset: 0;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
-    margin: 30px 0;
-}
-
-.review p {
-    color: white;
-}
-
-.reviews {
-    padding: 0 300px;
-}
-
-.reviews h1 {
-    color: white;
-}
-
-.studio-text-1 {
-    color: white;
-}
-
-.chiara {
-    max-width: 450px; /* puoi regolare la larghezza */
-    height: auto;
-}
-
-.desktop {
-    display: block;
-}
-
-.mobile {
-    display: none;
-}
-
-.carouselreview {
-    opacity: 1;
-}
-
-.font-normal {
-    font-family: 'AbhayaLibre';
-    font-style: normal;
-    text-transform: uppercase;
-}
-
-.google {
-    width: 400px;
-}
-
-.img-review {
-    width: 300px;
-}
-
-.onda {
-    width: 100%;
-    height: 100%;
-    background-color: #497c94; /* Colore dell'onda */
-    clip-path: ellipse(150% 60% at 50% 50%);
-    height: 100px;
-}
-
-.spec-btn {
-    border: none;
-    border-radius: 20px;
-    font-size: 18px;
-    color: #295066;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    color: #fff;
+    font-size: clamp(18px, 3vw, 36px);
     font-weight: bold;
-    background-color: #a4cee6;
-    font-size: 26px;
-    width: 330px;
+    line-height: 1.3;
+    text-align: center;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    z-index: 2;
 }
 
-.text-underline {
-    text-decoration: underline;
+/* ---------- CTA ---------- */
+.cta-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 56px 20px 8px;
 }
 
 .write-me-btn {
-    border: none;
-    border-radius: 20px;
-    font-size: 30px;
-    color: #295066;
+    display: block;
+    width: 100%;
+    max-width: 800px;
+    padding: 22px 32px;
+    border-radius: var(--radius);
+    background-color: var(--c-accent);
+    color: var(--c-dark);
+    font-size: clamp(18px, 2.4vw, 30px);
     font-weight: bold;
-    background-color: #a4cee6;
-    width: 800px;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 0 6px 18px rgba(41, 80, 102, 0.2);
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
 }
 
-@media only screen and (max-width: 1399px) {
-    .reviews {
-        padding: 0 100px;
+.write-me-btn:hover {
+    background-color: #b8dbef;
+    color: var(--c-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 26px rgba(41, 80, 102, 0.28);
+}
+
+/* ---------- SPECIALIZZAZIONI ---------- */
+.spec-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-bottom: 56px;
+}
+
+.spec-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 16px 16px 24px;
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.spec-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 36px rgba(41, 80, 102, 0.26);
+}
+
+.spec-img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.spec-btn {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background-color: var(--c-accent);
+    color: var(--c-dark);
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+}
+
+/* ---------- STUDIO ---------- */
+.studio-text-1 {
+    color: #fff;
+    font-size: clamp(20px, 2.4vw, 28px);
+    margin: 32px 0 24px;
+}
+
+.carousel {
+    max-width: 900px;
+    margin: 0 auto;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.3);
+}
+
+.img-carousel {
+    width: 100%;
+    height: 440px;
+    object-fit: cover;
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    width: 2.6rem;
+    height: 2.6rem;
+    background-color: rgba(41, 80, 102, 0.65);
+    background-size: 50%;
+    border-radius: 50%;
+}
+
+/* ---------- RECENSIONI ---------- */
+.reviews {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 15px 70px;
+}
+
+.review-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.review {
+    flex: 1 1 320px;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 28px 24px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius);
+}
+
+.review p {
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.6;
+}
+
+.review-author {
+    color: #fff;
+    font-size: 18px;
+    font-weight: bold;
+    margin: auto 0 4px;
+    padding-top: 12px;
+}
+
+.review-stars {
+    font-size: 17px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media only screen and (max-width: 991px) {
+    .spec-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media only screen and (max-width: 767px) {
-.img-carousel {
-        width: 100%;    /* L'immagine occupa tutta la larghezza dello schermo */
-        height: auto;   /* L'altezza si adatta proporzionalmente per non deformarla */
-        max-height: 240px;
-        object-fit: cover;
-    }
-    p {
-        color: #295066;
+    #about p,
+    #about li {
         font-size: 16px;
     }
-    .chiara {
+
+    .about-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "intro"
+            "photo"
+            "formazione"
+            "metodo";
+        gap: 8px;
+    }
+
+    .about-photo .chiara {
         max-width: 300px;
-        height: auto;
     }
 
-    .desktop {
-        display: none;
+    .bg-image {
+        height: 240px;
     }
 
-    .first-section {
-        height: 85vh;
-    }
-    
-    .mobile {
-        display: block;
-    }
-
-    .text-overlay {
-        font-size: 18px;
+    .cta-wrap {
+        padding-top: 40px;
     }
 
     .write-me-btn {
-        margin-top: 40px;
-        font-size: 18px;
-        max-width: 300px;
+        padding: 16px 20px;
     }
 
-    .spec-img {
-        width: 200px;
+    .spec-grid {
+        grid-template-columns: 1fr;
+        max-width: 320px;
+        gap: 24px;
     }
 
-    .spec-btn{
-        width: 200px;
+    .spec-btn {
         font-size: 20px;
     }
 
-    .reviews {
-        padding: 0 15px;
+    .img-carousel {
+        height: auto;
+        max-height: 240px;
     }
 
     .review p {
-        font-size: 14px;
+        font-size: 15px;
     }
-    .review {
-        margin: 30px 0;
-    }
+}
 
-    .review h4, .review h5 {
-        font-size: 17px;
-        margin-top: -10px;
-    }
-
-    .review h5 {
-        margin-top: -6px;
+@media (prefers-reduced-motion: reduce) {
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
     }
 }

@@ -1,160 +1,110 @@
-import { Component, OnInit, ElementRef, HostListener } from '@angular/core';
+import { Component, OnInit, OnDestroy, HostListener } from '@angular/core';
 import { Router, NavigationEnd, RouterModule } from '@angular/router';
 import { filter } from 'rxjs/operators';
-import { FormsModule } from '@angular/forms';
+import { Subscription } from 'rxjs';
 import { CommonModule } from '@angular/common';
-import { faInstagram, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
+import { faInstagram, faWhatsapp } from '@fortawesome/free-brands-svg-icons';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [FormsModule, CommonModule, RouterModule, FontAwesomeModule],
+  imports: [CommonModule, RouterModule, FontAwesomeModule],
   templateUrl: './app.component.html',
   styleUrls: ['./app.component.css']
 })
-export class AppComponent implements OnInit {
-  isContentVisible: boolean = false;
-  isBackgroundVisible: boolean = false;
-  isH1Visible: boolean = false;
-  isH2Visible: boolean = false;
-  isNavbarVisible: boolean = false;
-  applyTransition: boolean = false;
-  isAboutVisible: boolean = false;
-  isStudioVisible: boolean = false;
-  isImgVisible: boolean = false;
-  isText1Visible: boolean = false; // New variable
-  isText2Visible: boolean = false;
-  isText3Visible: boolean = false;
-  isText4Visible: boolean = false;
-  isStudioText1Visible: boolean = false;
-  isStudioText2Visible: boolean = false;
-  isStudioImg1Visible: boolean = false;
-  visible: boolean = false;
-  home: boolean = true;
-  public href: string = "";
+export class AppComponent implements OnInit, OnDestroy {
+  isNavbarVisible = false;
+  applyTransition = false;
+  visible = false;          // menu mobile aperto/chiuso
+  showLogo = true;          // logo nella navbar mobile (nascosto in homepage)
+  showBackToTop = false;
+  showChiusuraModal = false;
+
   faIg = faInstagram;
   faWa = faWhatsapp;
-  showBackToTop: boolean = false;
-  showChiusuraModal: boolean = false;
 
-  constructor(private el: ElementRef, private router: Router) { }
+  // --- Chiusura estiva: aggiorna queste date (e il testo nel template) ogni anno ---
+  private readonly mostraDal = new Date(2026, 6, 20);            // 20 luglio 2026
+  private readonly mostraAl = new Date(2026, 8, 7, 23, 59, 59); // 7 settembre 2026
+  private readonly modalKey = 'chiusura-estiva-2026';
+
+  private sub?: Subscription;
+  private timer?: ReturnType<typeof setTimeout>;
+
+  constructor(private router: Router) { }
 
   ngOnInit(): void {
-    this.router.events.pipe(
-      filter(event => event instanceof NavigationEnd)
-    ).subscribe(() => {
-      this.checkUrl();
-    });
+    this.checkUrl();
 
-    setTimeout(() => {
-      this.isBackgroundVisible = true;
-    }, 500);
+    this.sub = this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        this.checkUrl();
+        this.visible = false;
+        window.scrollTo(0, 0);
+      });
 
-    setTimeout(() => {
-      this.isContentVisible = true;
-    }, 1000);
-
-    setTimeout(() => {
-      this.isH1Visible = true;
-    }, 1500);
-
-    if (window.location.pathname === '/homepage') {
-      setTimeout(() => {
-        this.isH2Visible = true;
+    const path = window.location.pathname;
+    if (path === '/' || path === '/homepage') {
+      // In homepage la navbar compare dopo l'animazione iniziale
+      this.timer = setTimeout(() => {
         this.isNavbarVisible = true;
         this.applyTransition = true;
       }, 2000);
     } else {
-      // Mostra la navbar senza transizione su altre pagine
-      this.isH2Visible = true;
       this.isNavbarVisible = true;
     }
 
-    const oggi = new Date();
-
-    const inizio = new Date(2026, 7, 1, 0, 0, 0);
-    const fine = new Date(2026, 7, 26, 23, 59, 59);
-
-    if (oggi >= inizio && oggi <= fine) {
-      this.showChiusuraModal = true;
-    }
-
+    this.checkChiusuraModal();
   }
 
-  @HostListener("window:scroll", [])
-  onWindowScroll() {
-    const aboutSectionOffset = this.el.nativeElement.querySelector('.bg-light-1').offsetTop;
-    const studioSectionOffset = this.el.nativeElement.querySelector('.first-section-2').offsetTop;
-    const windowHeight = window.innerHeight;
-    const scrollPosition = window.scrollY || window.scrollY;
-
-    if (scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isAboutVisible = true;
-    }
-
-    if (scrollPosition >= studioSectionOffset - windowHeight / 2) {
-      this.isStudioVisible = true;
-    }
-
-    if (!this.isImgVisible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isImgVisible = true;
-    }
-
-    if (!this.isText1Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isText1Visible = true;
-    }
-
-    if (!this.isText2Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isText2Visible = true;
-    }
-
-    if (!this.isText3Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isText3Visible = true;
-    }
-
-    if (!this.isText4Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isText4Visible = true;
-    }
-
-    if (!this.isStudioText1Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isStudioText1Visible = true;
-    }
-
-    if (!this.isStudioText2Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isStudioText2Visible = true;
-    }
-
-    if (!this.isStudioImg1Visible && scrollPosition >= aboutSectionOffset - windowHeight / 2) {
-      this.isStudioImg1Visible = true;
-    }
-    const scrollPos = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-    this.showBackToTop = scrollPos > 500;
+  ngOnDestroy(): void {
+    this.sub?.unsubscribe();
+    if (this.timer) clearTimeout(this.timer);
   }
 
-  scrollToTop() {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth' // Scroll liscio verso l'alto
-    });
+  @HostListener('window:scroll')
+  onWindowScroll(): void {
+    this.showBackToTop = (window.scrollY || 0) > 500;
   }
 
-  clickEvent() {
+  @HostListener('document:keydown.escape')
+  onEscape(): void {
+    if (this.showChiusuraModal) this.chiudiModalChiusura();
+  }
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  toggleMenu(): void {
     this.visible = !this.visible;
-    const icona = document.getElementById("nav-icon3");
-    if (icona) {
-      icona.classList.toggle("open");
-    }
   }
 
-  checkUrl() {
-    this.href = this.router.url;
-    if (this.href === '/homepage') {
-      this.home = false;
-    }
+  closeMenu(): void {
+    this.visible = false;
   }
 
-  chiudiModalChiusura() {
-  this.showChiusuraModal = false;
-}
+  private checkUrl(): void {
+    const url = this.router.url;
+    const isHome = url === '/' || url.startsWith('/homepage');
+    this.showLogo = !isHome;
+  }
+
+  private checkChiusuraModal(): void {
+    const oggi = new Date();
+    if (oggi < this.mostraDal || oggi > this.mostraAl) return;
+    try {
+      if (sessionStorage.getItem(this.modalKey)) return;
+    } catch { /* storage non disponibile */ }
+    this.showChiusuraModal = true;
+  }
+
+  chiudiModalChiusura(): void {
+    this.showChiusuraModal = false;
+    try {
+      sessionStorage.setItem(this.modalKey, '1');
+    } catch { /* storage non disponibile */ }
+  }
 }

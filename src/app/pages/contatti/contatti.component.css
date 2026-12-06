@@ -1,59 +1,20 @@
-h2 {
-    opacity: 1;
-    margin-top: 0px;
-    font-size: 30px;
+:host {
+    --c-dark: #295066;
+    --c-mid: #457692;
+    --c-light: #cfdce4;
+    --c-accent: #a4cee6;
+    --radius: 20px;
+    display: block;
 }
 
-ul {
-    list-style: none;
-}
-
-p a {
-    color: #457692
-}
-
-p a:hover {
-    color: #457692;
-}
-
-.border-pro {
-    border-bottom: 1px solid #457692;
-}
-
-.background-image {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-size: 400px;
-    background-position: center;
-    background-repeat: no-repeat;
-    opacity: 0;
-    transition: opacity 1s ease;
-}
-
-.background-image.show {
-    opacity: 0.4;
-}
-
-.background-image {
-    background-image: url('../../../assets/images/cuore.png');
-    z-index: 0;
-}
-
-.btn-submit {
-    background-color: #cfdce4;
-    color: #457692;
-    border-radius: 20px;
-    font-size: 24px;
-    padding: 10px 50px;
-}
-
+/* FIX doppia scrollbar: nessuna altezza fissa e nessun overflow sulla sezione.
+   (!important per neutralizzare eventuali regole globali su section) */
 .first-section-3 {
     position: relative;
-
-    height: 90vh;
+    height: auto !important;
+    min-height: 0;
+    overflow: visible !important;
+    padding-bottom: 56px;
     z-index: 1;
 }
 
@@ -61,66 +22,175 @@ p a:hover {
     opacity: 1;
 }
 
-.calendar h2 {
-    font-size: 28px;
-    font-weight: bold;
-    margin-bottom: 20px;
-}
-
-.calendar p {
-    font-size: 20px;
-}
-
 .text-container {
     position: relative;
     z-index: 2;
 }
 
+h1.contact-title {
+    color: #fff;
+    font-size: clamp(26px, 3.2vw, 38px);
+    line-height: 1.25;
+    text-align: center;
+    margin: 0;
+}
+
+h2.section-title {
+    opacity: 1;
+    transform: none;
+    padding: 0;
+    margin: 0 0 32px;
+    color: #fff;
+    text-align: center;
+    font-size: clamp(24px, 2.8vw, 32px);
+    line-height: 1.3;
+}
+
+/* ---------- LISTA CONTATTI ---------- */
+.lista-prenota {
+    list-style: none;
+    margin: 0;
+    padding: 12px 28px;
+    background-color: var(--c-light);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    color: var(--c-mid);
+}
+
+.lista-prenota li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px 0;
+}
+
+.lista-prenota fa-icon {
+    width: 44px;
+    text-align: center;
+    color: var(--c-mid);
+}
+
+.lista-prenota p {
+    margin: 0;
+    color: var(--c-dark);
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.border-pro {
+    border-bottom: 1px solid rgba(69, 118, 146, 0.45);
+}
+
+p a {
+    color: var(--c-mid);
+    font-weight: 600;
+}
+
+p a:hover {
+    color: var(--c-dark);
+}
+
+/* ---------- MAPPA ---------- */
 .map-container {
     width: 100%;
-    max-height: 500px; /* Limita l'altezza della mappa */
-    overflow: hidden !important; /* Assicurati che non generi scrollbar interne */
-    margin: 20px 0;
+    height: 340px;
+    margin: 24px 0 56px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+.map-container iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- CARD / FORM ---------- */
+.card-soft {
+    background-color: var(--c-light);
+    border-radius: var(--radius);
+    padding: 32px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    color: var(--c-dark);
+}
+
+.calendar fa-icon {
+    color: var(--c-mid);
+}
+
+.calendar h3 {
+    margin: 16px 0 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--c-dark);
+}
+
+.calendar p {
+    font-size: 20px;
+    color: var(--c-dark);
 }
 
 form {
-    margin: 30px 0;
+    margin: 0;
 }
-iframe {
-    width: 100%;
-    height: 300px; /* Adatta all'altezza del contenitore */
+
+.form-label {
+    color: var(--c-dark);
+    font-weight: 600;
+}
+
+.form-control {
+    border: 1px solid #b7c9d4;
+    border-radius: 12px;
+    padding: 10px 14px;
+}
+
+.form-control:focus {
+    border-color: var(--c-mid);
+    box-shadow: 0 0 0 0.2rem rgba(69, 118, 146, 0.25);
+}
+
+.btn-submit {
+    background-color: var(--c-dark);
+    color: #fff;
     border: none;
+    border-radius: var(--radius);
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    padding: 12px 56px;
+    transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-.lista-prenota {
-    background-color: #cfdce4;
-    border-radius: 20px;
-    padding: 30px;
-    color: #457692;
-    font-size: 30px;
-    margin-bottom: -75px;
-    position: relative;
-    z-index: 11
+.btn-submit:hover,
+.btn-submit:focus-visible {
+    background-color: var(--c-mid);
+    color: #fff;
+    transform: translateY(-2px);
 }
 
+/* ---------- RESPONSIVE ---------- */
 @media screen and (max-width: 767px) {
-    h1 {
-        font-size: 23px;
-    }
-    iframe {
-        width: 100%;
-        height: 200px;
-        border: none;
-        margin: 50px 0;
-    }
     .lista-prenota {
-        background-color: #cfdce4;
-        border-radius: 20px;
-        padding: 30px;
-        color: #457692;
-        font-size: 16px;
-        margin-bottom: -30px;
-        position: relative;
-        z-index: 11;
+        padding: 6px 18px;
+    }
+
+    .lista-prenota p {
+        font-size: 17px;
+    }
+
+    .map-container {
+        height: 240px;
+        margin: 16px 0 40px;
+    }
+
+    .card-soft {
+        padding: 22px 18px;
+    }
+
+    .calendar p {
+        font-size: 18px;
     }
 }

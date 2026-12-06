@@ -1,169 +1,165 @@
-h1 {
-    font-size: 34px;
+:host {
+    --c-dark: #295066;
+    --c-mid: #457692;
+    --c-light: #cfdce4;
+    --c-accent: #a4cee6;
+    --radius: 20px;
+    --shadow: 0 10px 30px rgba(41, 80, 102, 0.18);
+    display: block;
 }
 
-h2 {
+/* ---------- TITOLI ---------- */
+h1.titolo {
+    color: var(--c-dark);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    margin: 20px 0 32px;
+    opacity: 0;
+    transform: translateY(-16px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+h1.titolo.show {
+    opacity: 1;
+    transform: none;
+}
+
+h2.section-title {
+    opacity: 1;
+    transform: none;
+    padding: 0;
+    margin: 72px 0 24px;
+    color: var(--c-dark);
+    font-size: clamp(28px, 3.4vw, 40px);
     font-weight: bold;
 }
 
-img {
-    width: 50%;
+h3 {
+    color: var(--c-dark);
+    font-size: clamp(24px, 2.6vw, 34px);
+    font-weight: bold;
+    margin-bottom: 14px;
 }
 
-.text-5,
-.text-6,
-.text-7,
-.text-8,
-.text-9,
-.text-10,
-.text-11 {
+p,
+.tech-text p {
+    color: var(--c-dark);
     font-size: 20px;
+    line-height: 1.7;
 }
 
-.titolo,
-.text-5,
-.text-6,
-.text-7,
-.text-8,
-.text-9,
-.text-10,
-.text-11,
-.fascia-blu {
+/* ---------- ANIMAZIONE ALLO SCROLL ---------- */
+.reveal {
     opacity: 0;
-    margin-left: -20px;
-    width: 100%;
-    transition: opacity 1s ease, transform 2.3s ease;
-    color: #295066
+    transform: translateY(28px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
+.reveal.show {
+    opacity: 1;
+    transform: none;
+}
+
+/* ---------- INTRO ---------- */
+.intro {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* ---------- FASCIA BLU ---------- */
 .fascia-blu {
+    margin: 48px 0 24px;
+    padding: 26px 24px;
     background-color: #6a9bad;
-    padding: 20px 0;
-    color: #295066;
+    border-radius: var(--radius);
+    color: var(--c-dark);
+    font-size: clamp(20px, 2.6vw, 30px);
+    line-height: 1.4;
     text-align: center;
-    font-size: 34px;
-}
-
-.titolo.show,
-.text-5.show,
-.text-6.show,
-.text-7.show,
-.text-8.show,
-.text-9.show,
-.text-10.show,
-.text-11.show {
-    opacity: 1;
-    transform: translateX(20px);
-}
-
-.bg-light-2 {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-direction: column;
-    background-color: #5A95B6;
-}
-
-
-.bg-light-2.show {
-    opacity: 1;
-}
-
-.titolo {
-    color: #295066;
-    opacity: 1;
+    box-shadow: var(--shadow);
 }
 
 .pre-list {
     text-decoration: underline;
+    text-underline-offset: 4px;
     font-weight: bold;
 }
 
-.p-pazienti {
+/* ---------- RIGHE TECNICHE / SPECIALIZZAZIONI ---------- */
+.tech-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    padding: 28px 0;
+}
+
+.tech-row.reverse .tech-text {
+    order: 2;
+}
+
+.tech-row.reverse .tech-img {
+    order: 1;
+}
+
+.tech-img {
+    justify-self: center;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+.tech-row-big .tech-img {
+    aspect-ratio: 1 / 1;
+    max-width: 420px;
+}
+
+.tech-row-big .tech-text p {
     font-size: 18px;
 }
 
-.img-pazienti {
-    width: 400px;
-}
-
-.desktop {
-    display: flex;
-    justify-content: center;
-}
-
-.mobile {
-    display: none;
-}
-
+/* ---------- MOBILE ---------- */
 @media only screen and (max-width: 767px) {
-    h1 {
-        font-size: 24px;
-        text-align: center;
-    }
-
-    img {
-        width: 200px;
-        height: 120px;
-        border-radius: 20px;
-    }
-
-    .text-5,
-    .text-6,
-    .text-7,
-    .text-8,
-    .text-9,
-    .text-10,
-    .text-11,
-    .p-pazienti {
+    p,
+    .tech-text p,
+    .tech-row-big .tech-text p {
         font-size: 16px;
     }
 
-    .desktop {
-        display: none;
-    }
-    
-    .mobile {
-        display: flex;
-        justify-content: center;
+    .tech-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        text-align: center;
     }
 
-    .img-pazienti, img {
-        height: 270px;
+    /* su mobile l'immagine sta sempre sopra al testo */
+    .tech-row .tech-img,
+    .tech-row.reverse .tech-img {
+        order: -1;
+        max-width: 340px;
     }
 
-    .img-large {
-        width: 350px;
+    .tech-row .tech-text,
+    .tech-row.reverse .tech-text {
+        order: 0;
+    }
+
+    h2.section-title {
+        margin-top: 48px;
+    }
+
+    .fascia-blu {
+        padding: 20px 16px;
     }
 }
 
-.back-to-top {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    width: 50px;
-    height: 50px;
-    background-color: #457692;
-    color: white;
-    border: none;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s, visibility 0.3s;
-    z-index: 1000;
-    border: 1px solid #fff;
-}
-
-.back-to-top.show {
-    opacity: 1;
-    visibility: visible;
-}
-
-.back-to-top:hover {
-    background-color: #295066;
+@media (prefers-reduced-motion: reduce) {
+    .reveal,
+    h1.titolo {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
 }
