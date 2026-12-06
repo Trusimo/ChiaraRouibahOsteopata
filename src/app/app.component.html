@@ -20,11 +20,15 @@
 
 <!-- Navbar mobile -->
 <nav class="nav-mobile" aria-label="Navigazione mobile" [ngClass]="{'show': isNavbarVisible}">
-  <a routerLink="/homepage" *ngIf="showLogo">
-    <img alt="Chiara Rouibah Osteopata Rho" class="logo" src="../assets/images/logo2.jpeg"
-      [ngClass]="{'show': isNavbarVisible}">
-  </a>
-  <div *ngIf="!showLogo"></div>
+  @if (showLogo) {
+    <a routerLink="/homepage">
+      <img alt="Chiara Rouibah Osteopata Rho" class="logo" src="../assets/images/logo2.jpeg"
+        [ngClass]="{'show': isNavbarVisible}">
+    </a>
+  }
+  @if (!showLogo) {
+    <div></div>
+  }
 
   <ul class="navlist" [ngClass]="{'show-nav': visible, 'hide-nav': !visible}">
     <li><a routerLink="/homepage" (click)="closeMenu()">Home</a></li>
@@ -59,32 +63,30 @@
 </main>
 
 <!-- Modal chiusura estiva -->
-<div class="modal-overlay" *ngIf="showChiusuraModal" (click)="chiudiModalChiusura()">
-  <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="chiusura-title"
-    (click)="$event.stopPropagation()">
+@if (showChiusuraModal) {
+  <div class="modal-overlay" (click)="chiudiModalChiusura()">
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="chiusura-title"
+      (click)="$event.stopPropagation()">
+      <button type="button" class="modal-close" aria-label="Chiudi" (click)="chiudiModalChiusura()">×</button>
+      <h2 id="chiusura-title">Chiusura estiva 🏖️</h2>
+      <p>
+        Lo studio resterà chiuso dal <b>10 agosto al 7 settembre 2026</b>.
+      </p>
+      <p>
+        <b>Buone vacanze!</b>
+        <br>
+          Chiara Rouibah 🌿
+        </p>
+      </div>
+    </div>
+  }
 
-    <button type="button" class="modal-close" aria-label="Chiudi" (click)="chiudiModalChiusura()">×</button>
+  <footer>
+    <span class="font-amsterdam-footer">Chiara Rouibah</span>
+    <a href="/assets/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+  </footer>
 
-    <h2 id="chiusura-title">Chiusura estiva 🏖️</h2>
-
-    <p>
-      Lo studio resterà chiuso dal <b>10 agosto al 7 settembre 2026</b>.
-    </p>
-
-    <p>
-      <b>Buone vacanze!</b>
-      <br>
-      Chiara Rouibah 🌿
-    </p>
-  </div>
-</div>
-
-<footer>
-  <span class="font-amsterdam-footer">Chiara Rouibah</span>
-  <a href="/assets/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
-</footer>
-
-<button type="button" class="back-to-top" aria-label="Torna su" [ngClass]="{'show': showBackToTop}"
-  (click)="scrollToTop()">
-  ↑
-</button>
+  <button type="button" class="back-to-top" aria-label="Torna su" [ngClass]="{'show': showBackToTop}"
+    (click)="scrollToTop()">
+    ↑
+  </button>
